@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>OPERADOR_SISTEMA_v4.2 | BRECHA CRÍTICA</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0df20d",
+                        "background-light": "#f5f8f5",
+                        "background-dark": "#000000",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "monospace"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            color: #0df20d;
+        }
+        body {
+            background-color: #000000;
+            color: #0df20d;
+            font-family: 'Space Grotesk', sans-serif;
+            overflow: hidden;
+        }
+        .code-scroll {
+            mask-image: linear-gradient(to bottom, transparent, black 15%, black 85%, transparent);
+            -webkit-mask-image: linear-gradient(to bottom, transparent, black 15%, black 85%, transparent);
+        }
+        .scan-line {
+            width: 100%;
+            height: 2px;
+            background: rgba(13, 242, 13, 0.1);
+            position: absolute;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            box-shadow: 0 0 10px #0df20d;
+        }
+        .terminal-glow {
+            box-shadow: 0 0 20px rgba(13, 242, 13, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-background-dark text-primary font-display relative min-h-screen">
+<div class="fixed inset-0 pointer-events-none z-50 opacity-10 bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.25)_50%),linear-gradient(90deg,rgba(255,0,0,0.06),rgba(0,255,0,0.02),rgba(0,0,118,0.06))] bg-[length:100%_2px,3px_100%]"></div>
+<div class="fixed inset-0 flex justify-between px-4 opacity-20 pointer-events-none select-none">
+<div class="code-scroll w-32 flex flex-col gap-1 text-[10px] overflow-hidden whitespace-nowrap">
+<p>01001000 01100001 01100011 01101011</p>
+<p>0x53 0x59 0x53 0x54 0x45 0x4d 0x5f</p>
+<p>function bypass(token) { return true; }</p>
+<p>GET /api/v1/auth/admin HTTP/1.1</p>
+<p>root:x:0:0:root:/root:/bin/bash</p>
+<p>01101111 01110000 01100101 01110010</p>
+<p>ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABA</p>
+<p>iptables -A INPUT -p tcp --dport 80</p>
+<p>rm -rf /var/log/apache2/*</p>
+<p>nc -lvp 4444 -e /bin/sh</p>
+<p>01001000 01100001 01100011 01101011</p>
+<p>0x53 0x59 0x53 0x54 0x45 0x4d 0x5f</p>
+<p>function bypass(token) { return true; }</p>
+<p>GET /api/v1/auth/admin HTTP/1.1</p>
+</div>
+<div class="code-scroll w-32 flex flex-col gap-1 text-[10px] overflow-hidden whitespace-nowrap text-right">
+<p>IP_ENCONTRADA: 172.16.254.1</p>
+<p>GEO_LOC: [40.7128, -74.0060]</p>
+<p>LATENCIA: 14ms</p>
+<p>UPTIME: 99.9992%</p>
+<p>CIFRADO: AES-256-GCM</p>
+<p>NIVEL_AUTH: ROOT</p>
+<p>KERNEL: 5.15.0-generic</p>
+<p>USO_MEMORIA: 92%</p>
+<p>TEMP_CPU: 84C</p>
+<p>SENSORES: EN LÍNEA</p>
+<p>IP_ENCONTRADA: 172.16.254.1</p>
+<p>LATENCIA: 14ms</p>
+</div>
+</div>
+<div class="layout-container flex h-full grow flex-col relative z-10">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-primary/20 bg-background-dark/80 backdrop-blur px-10 py-3">
+<div class="flex items-center gap-4">
+<div class="size-6 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">terminal</span>
+</div>
+<h2 class="text-primary text-lg font-bold leading-tight tracking-[-0.015em] uppercase">OPERADOR_SISTEMA_v4.2</h2>
+</div>
+<div class="flex flex-1 justify-end gap-8 items-center">
+<div class="flex items-center gap-9 hidden lg:flex">
+<a class="text-primary/70 hover:text-primary text-sm font-medium leading-normal transition-colors" href="#">MAPA_RED</a>
+<a class="text-primary/70 hover:text-primary text-sm font-medium leading-normal transition-colors" href="#">ANÁLISIS_CRIPTO</a>
+<a class="text-primary/70 hover:text-primary text-sm font-medium leading-normal transition-colors" href="#">SOBREESCRITURA_LOGS</a>
+<a class="text-primary/70 hover:text-primary text-sm font-medium leading-normal transition-colors" href="#">OBJETIVOS</a>
+</div>
+<div class="flex gap-2">
+<button class="flex items-center justify-center rounded-lg h-10 bg-primary/10 border border-primary/30 text-primary px-3 hover:bg-primary/20 transition-all">
+<span class="material-symbols-outlined text-[20px]">monitor_heart</span>
+</button>
+<button class="flex items-center justify-center rounded-lg h-10 bg-primary/10 border border-primary/30 text-primary px-3 hover:bg-primary/20 transition-all">
+<span class="material-symbols-outlined text-[20px]">warning</span>
+</button>
+<button class="flex items-center justify-center rounded-lg h-10 bg-red-900/30 border border-red-500/50 text-red-500 px-3 hover:bg-red-500/20 transition-all">
+<span class="material-symbols-outlined text-[20px]">skull</span>
+</button>
+</div>
+</div>
+</header>
+<main class="flex-1 flex flex-col items-center justify-center px-4 py-10 max-w-[1200px] mx-auto w-full">
+<div class="w-full text-center mb-8">
+<h1 class="text-primary tracking-[0.2em] text-[40px] md:text-[56px] font-bold leading-tight uppercase animate-pulse">
+                    ANALIZANDO DISPOSITIVO...
+                </h1>
+<div class="h-1 w-64 bg-primary mx-auto mt-2 blur-[1px]"></div>
+</div>
+<div class="w-full flex flex-wrap gap-4 mb-8">
+<div class="flex min-w-[158px] flex-1 flex-col gap-2 rounded-lg p-6 border border-primary/30 bg-primary/5 terminal-glow">
+<p class="text-primary/60 text-xs font-medium leading-normal uppercase tracking-wider">CARGA DE HILOS CPU</p>
+<p class="text-primary tracking-tighter text-3xl font-bold leading-tight">98.4%</p>
+<p class="text-primary text-xs font-mono">+14.2% DESBORDAMIENTO</p>
+</div>
+<div class="flex min-w-[158px] flex-1 flex-col gap-2 rounded-lg p-6 border border-primary/30 bg-primary/5 terminal-glow">
+<p class="text-primary/60 text-xs font-medium leading-normal uppercase tracking-wider">TÚNEL DE ENLACE</p>
+<p class="text-primary tracking-tighter text-3xl font-bold leading-tight">1.2 GB/S</p>
+<p class="text-primary text-xs font-mono">FLUJO_CIFRADO_ACTIVO</p>
+</div>
+<div class="flex min-w-[158px] flex-1 flex-col gap-2 rounded-lg p-6 border border-primary/30 bg-primary/5 terminal-glow">
+<p class="text-primary/60 text-xs font-medium leading-normal uppercase tracking-wider">PROFUNDIDAD HASH</p>
+<p class="text-primary tracking-tighter text-3xl font-bold leading-tight">4096-BIT</p>
+<p class="text-primary text-xs font-mono">COMPATIBLE SHA-3</p>
+</div>
+</div>
+<div class="w-full bg-black/90 border border-primary/50 rounded-lg overflow-hidden flex flex-col terminal-glow mb-8">
+<div class="bg-primary/20 px-4 py-2 border-b border-primary/30 flex justify-between items-center">
+<span class="text-xs font-bold tracking-widest opacity-80">CONSOLA_ACCESO_REMOTO [ID_SESIÓN: 8829-X]</span>
+<div class="flex gap-1.5">
+<div class="w-2.5 h-2.5 rounded-full bg-primary/40"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-primary/40"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-primary/40"></div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 p-6">
+<div class="flex flex-col gap-4">
+<div class="flex flex-1 gap-3 rounded border border-primary/20 bg-primary/5 p-4 flex-col">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+<h2 class="text-primary text-sm font-bold leading-tight uppercase">ACCESO CONCEDIDO...</h2>
+</div>
+<p class="text-primary/80 text-xs font-mono">IP_OBJETIVO: 192.168.1.104</p>
+</div>
+<div class="flex flex-1 gap-3 rounded border border-primary/20 bg-primary/5 p-4 flex-col">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">downloading</span>
+<h2 class="text-primary text-sm font-bold leading-tight uppercase">RECOPILANDO INFORMACIÓN...</h2>
+</div>
+<p class="text-primary/80 text-xs font-mono">EXTRAYENDO_CONTRASEÑAS_GUARDADAS...</p>
+</div>
+</div>
+<div class="flex flex-col gap-4">
+<div class="flex flex-1 gap-3 rounded border border-primary/20 bg-primary/5 p-4 flex-col">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">gpp_maybe</span>
+<h2 class="text-primary text-sm font-bold leading-tight uppercase">EVADIENDO FIREWALL...</h2>
+</div>
+<p class="text-primary/80 text-xs font-mono">PUERTO_8080_ABIERTO: EVASIÓN_EXITOSA</p>
+</div>
+<div class="flex flex-1 gap-3 rounded border border-primary/20 bg-primary/5 p-4 flex-col">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">language</span>
+<h2 class="text-primary text-sm font-bold leading-tight uppercase">ESTABLECIENDO PROXY...</h2>
+</div>
+<p class="text-primary/80 text-xs font-mono">SALTOS_MÚLTIPLES_ACTIVOS: RED_TOR</p>
+</div>
+</div>
+</div>
+<div class="px-6 pb-6 pt-2">
+<div class="flex flex-col gap-3 p-4 bg-primary/10 rounded-lg border border-primary/20">
+<div class="flex gap-6 justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] animate-spin">sync</span>
+<p class="text-primary text-sm font-bold leading-normal uppercase">SECUENCIA_EXTRACCIÓN_DATOS</p>
+</div>
+<p class="text-primary text-sm font-bold leading-normal">65%</p>
+</div>
+<div class="rounded-full bg-primary/20 overflow-hidden h-2.5">
+<div class="h-full bg-primary shadow-[0_0_10px_#0df20d]" style="width: 65%;"></div>
+</div>
+<div class="flex justify-between items-center">
+<p class="text-primary/70 text-[10px] font-mono tracking-tighter italic">CARGANDO SYSTEM_ROOT_CONFIG A SERVIDOR REMOTO...</p>
+<p class="text-primary/70 text-[10px] font-mono">682MB / 1.1GB</p>
+</div>
+</div>
+</div>
+</div>
+<div class="w-full flex justify-center">
+<div class="bg-red-900/20 border border-red-500/50 rounded-lg px-8 py-4 flex items-center gap-4 animate-pulse">
+<span class="material-symbols-outlined text-red-500 text-[32px]">warning</span>
+<div>
+<p class="text-red-500 font-bold uppercase tracking-widest text-sm">BRECHA CRÍTICA DEL SISTEMA DETECTADA</p>
+<p class="text-red-500/80 text-xs font-mono">ORIGEN_ACCESO_NO_AUTORIZADO: SERVICIO_OCULTO_X6</p>
+</div>
+</div>
+</div>
+</main>
+<div class="fixed bottom-10 left-10 hidden xl:flex flex-col gap-4">
+<div class="bg-black/80 border border-primary/30 p-3 rounded-lg text-[10px] font-mono">
+<p>&gt; RASTREO: [COMPLETO]</p>
+<p>&gt; ISP: CONEXION_SATELITAL</p>
+<p>&gt; LAT: 34.0522 N</p>
+<p>&gt; LON: 118.2437 W</p>
+</div>
+</div>
+<div class="fixed bottom-10 right-10 hidden xl:flex flex-col gap-4">
+<div class="bg-black/80 border border-primary/30 p-3 rounded-lg text-[10px] font-mono text-right">
+<p>ESTADO: INFILTRANDO &lt;</p>
+<p>CÁMARA: ACCESO_CONCEDIDO &lt;</p>
+<p>MICRÓFONO: ESCUCHANDO &lt;</p>
+<p>ARCHIVOS: ENCRIPTANDO &lt;</p>
+</div>
+</div>
+</div>
+
+</body></html>
